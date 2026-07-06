@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potato Leaf Disease Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Potato Leaf Disease Classifier</h1>
+        <p>Upload a potato leaf image and the model will predict whether it is healthy or affected by disease.</p>
+
+        <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        {% if prediction %}
+            <div class="result-card">
+                <h2>Prediction Result</h2>
+                {% if image_path %}
+                    <img src="{{ image_path }}" alt="Uploaded potato leaf" class="preview-image">
+                {% endif %}
+                <p><strong>Class:</strong> {{ prediction }}</p>
+                <p><strong>Confidence:</strong> {{ confidence }}</p>
+                <p>{{ result_text }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
